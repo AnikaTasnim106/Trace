@@ -1,6 +1,6 @@
 # TRACE — find the first wrong idea, not just the wrong answer
 
-*Draft write-up for ConstructEd 2026. Lines in [brackets] are placeholders to fill in after the pilot.*
+*Write-up for ConstructEd 2026.*
 
 ## Inspiration
 
@@ -57,7 +57,7 @@ Everything runs in the browser and is deterministic. No language model decides w
 - **Diagnosis.** The diagnoser rebuilds the student's state step by step, compares the correct step with every wrong rule applied to the same state, and classifies the differences.
 - **Check-problem search.** Random small inputs are simulated under both the correct algorithm and the target rule. An input is accepted only if the rule changes the trace within three steps and is diagnosed back as that same rule.
 - **Interface (React + Vite).** A graph-paper "exam script" look. Mistakes are circled in red pen, slips get a wavy underline, and margin notes are in handwriting so the feedback reads like a marked script.
-- **Study mode** runs a pilot session (pre-test, feedback and a check problem, post-test, survey) and exports one JSON file per participant, plus a script that aggregates the files.
+- **Study mode** runs a study session (pre-test, feedback and a check problem, post-test, survey) and exports one JSON file per participant, plus a script that aggregates the files.
 - **Tests.** 135 unit tests (`npm test`). They check that correct traces are never marked wrong for all 12 algorithms, that every rule is recognised, that check problems exist for every rule, and error carried forward.
 
 ## Evaluation
@@ -79,7 +79,7 @@ I generated 11,465 traces from simulated students on random problems: correct st
 
 - Some rules write identical numbers on some inputs. For example, queue order and label order coincide in Dijkstra, so TRACE reports both and its check problem separates them. Counting only a single unambiguous answer, the right rule is named in 55–100% of cases.
 - A single random slip sometimes happens to match a wrong rule, most often in double hashing, where a wrong slot can equal what a wrong formula gives. Those are reported as "seen once", and a check problem settles them.
-- *Limitation:* simulated students only make the mistakes I modelled. These numbers show the engine is correct; they don't show how many real student mistakes the library covers. That's what the pilot is for.
+- *Limitation:* simulated students only make the mistakes I modelled. These numbers show the engine is correct; they don't show how many real student mistakes the library covers. That's what the planned study is for.
 
 **2. Comparison with general chatbots.**
 - I pasted the same 8 traces (Dijkstra and max flow), with known answers, into two chatbots, one attempt each.
@@ -89,11 +89,12 @@ I generated 11,465 traces from simulated students on random problems: correct st
 - So a careful prompt to a strong model *can* mark small traces. TRACE's value is that it does this for free, instantly, offline and consistently, never passes a wrong trace, and turns the diagnosis into a learning loop (check problems, misconception map, class view).
 - Details: `docs/llm-baseline/RESULTS.md`.
 
-**3. Pilot with students.** [N CS students did a 15-minute session in Study mode: pre-test trace, TRACE feedback and a check problem, post-test on a new problem, then three survey questions.]
-- [Pre-test: X% correct method; Y students had the right answer with the wrong method.]
-- [Misconceptions present in the pre-test that were absent in the post-test: X of Y.]
-- [Survey means (1–5): "showed me exactly where I went wrong" X, "I understand why" X, "would use to practise" X.]
-- [One or two quotes from participants.]
+**3. Planned study with students (not yet run).** Study mode is built and tested end to end, so a class can run it without extra setup. Each student does a 15-minute session: a pre-test trace, TRACE's feedback and a practice problem, a post-test on a new problem, then three survey questions. The app exports one JSON file per student and `npm run study` aggregates them. What it would measure:
+- how many students reach the right answer with a wrong method on the pre-test;
+- how many misconceptions seen in the pre-test are gone in the post-test;
+- whether students say the feedback showed them where and why they went wrong.
+
+I have not run this yet, so I make no claims about learning gains. The full protocol is in `docs/STUDY_PROTOCOL.md`.
 
 ## Related work
 
@@ -117,7 +118,7 @@ I generated 11,465 traces from simulated students on random problems: correct st
 
 - More algorithms: Bellman-Ford, topological sort, AVL rotations, quicksort partitioning.
 - Connecting the class view to an LMS (Moodle, Canvas) so maps arrive without manual export.
-- Growing the rule library from real student traces collected in pilots.
+- Growing the rule library from real student traces collected in classroom studies.
 - Photo input for paper traces, with a confirmation step so recognition errors never become marking errors.
 
 ## References

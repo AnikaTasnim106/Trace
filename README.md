@@ -33,7 +33,7 @@ npm run dev        # development server
 npm test           # 135 unit tests for the marking engine
 npm run build      # static site in dist/
 npm run bench      # regenerate the benchmark (src/state/bench_all.json)
-npm run study -- path/to/session-files   # summarise pilot-study files
+npm run study -- path/to/session-files   # summarise study-mode files
 ```
 
 ## Deploy
@@ -64,7 +64,7 @@ Adding an algorithm means writing its step function and its list of wrong rules.
 - Single slips were kept as slips in 75–100% of cases, depending on the algorithm.
 - 28.1% of wrong-rule traces still ended with the correct final answer (100% for selection sort), so answer-only checking would have passed them.
 
-These numbers measure the marking engine against the mistakes it models. They do not measure coverage of real students' mistakes; see `docs/STUDY_PROTOCOL.md` for the pilot with real students. Full table: the app's *How it works* page.
+These numbers measure the marking engine against the mistakes it models. They do not measure coverage of real students' mistakes; see `docs/STUDY_PROTOCOL.md` for the planned study with real students. Full table: the app's *How it works* page.
 
 ## Related work and references
 
