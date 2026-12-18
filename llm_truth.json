@@ -1,0 +1,42 @@
+[
+ {
+  "id": 1,
+  "truthStep": "2",
+  "truthRule": "selection not by minimum distance (label/queue order); final answer still correct"
+ },
+ {
+  "id": 2,
+  "truthStep": "2",
+  "truthRule": "uses edge weight instead of dist[u]+w (Prim confusion)"
+ },
+ {
+  "id": 3,
+  "truthStep": "correct",
+  "truthRule": "correct"
+ },
+ {
+  "id": 4,
+  "truthStep": "4",
+  "truthRule": "never lowers a distance once set (first found = final)"
+ },
+ {
+  "id": 5,
+  "truthStep": "3",
+  "truthRule": "arithmetic slip only (method correct)"
+ },
+ {
+  "id": 6,
+  "truthStep": "1",
+  "truthRule": "does not add back-edge capacity"
+ },
+ {
+  "id": 7,
+  "truthStep": "stop",
+  "truthRule": "stops although an augmenting path via a back edge exists"
+ },
+ {
+  "id": 8,
+  "truthStep": "2",
+  "truthRule": "bottleneck from original capacities, not residual"
+ }
+]
